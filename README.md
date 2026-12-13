@@ -3,7 +3,7 @@
 Stoffdaten-Rechner für **Stickstoff** im Browser, ohne Installation und ohne Server.
 *Nitrogen property calculator that runs entirely in the browser (German/English UI).*
 
-**➜ Live:** `https://<dein-github-name>.github.io/<repo-name>/`
+**➜ Live:** `[https://xadrimi.github.io/dynamic-n2-properties/](https://xadrimi.github.io/dynamic-n2-properties/)`
 
 ## Funktionen
 
@@ -29,13 +29,6 @@ Stoffdaten-Rechner für **Stickstoff** im Browser, ohne Installation und ohne Se
 - **Geprüft:** Die Implementierung wurde gegen CoolProp 8.1 an über 1100 Zuständen mit allen Eingabekombinationen getestet. Die relative Abweichung liegt bei etwa 1e-12, bei den Transportgrößen bei etwa 1e-8.
 - **Gültigkeitsbereich:** 63,151 K bis 2000 K, bis 22 000 bar.
 - **Mehrdeutige Eingaben:** Manche Paare (z. B. T + h bei hohem Druck) haben mehrere Lösungen. Die Seite wählt dann die mit dem niedrigsten Druck bzw. der niedrigsten Temperatur und zeigt einen Hinweis an.
-
-## Veröffentlichen auf GitHub Pages
-
-1. Auf GitHub ein neues, **öffentliches** Repository anlegen (z. B. `dynamic-n2-properties`).
-2. Die Dateien aus diesem Ordner hochladen („Add file → Upload files“): `index.html`, `README.md`, `LICENSE`, `LICENSE-fonts.txt`.
-3. **Settings → Pages → Build and deployment:** Source „Deploy from a branch“, Branch `main`, Ordner `/ (root)` → Save.
-4. Nach etwa einer Minute ist die Seite unter `https://<name>.github.io/<repo>/` erreichbar. Diesen Link oben im README eintragen.
 
 ## Datenschutz
 
