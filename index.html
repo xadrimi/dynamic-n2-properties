@@ -81,6 +81,8 @@ th small{display:block;font-weight:400;color:var(--mute)}
 td{padding:0;border-bottom:1px solid var(--line);border-right:1px solid var(--line);background:var(--cell)}
 td.n{color:var(--mute);font-size:12px;text-align:center;width:30px;background:var(--out)}
 td.n.e{background:var(--err);color:#fff}
+th.nt{min-width:11em}
+td input.note{text-align:left;font-size:13.5px;min-width:11em}
 td input{width:100%;min-width:5.6em;border:0;background:transparent;padding:6px 5px;text-align:right;font-size:14px}
 td input.in{color:var(--inp);font-weight:600}
 td input.txt{color:var(--mute);font-size:12.5px;text-align:center}
@@ -146,6 +148,7 @@ td input.txt{color:var(--mute);font-size:12.5px;text-align:center}
 #xg td input.f{color:var(--inp)}
 #xg td input.err{color:var(--err);font-weight:600}
 #xg td input.tx{text-align:left}
+#xg td input.nt{min-width:12em;font-size:13.5px}
 #xg td.sel{outline:2px solid var(--sig);outline-offset:-2px}
 #xg tr.sep td{border-top:2px solid var(--ink)}
 .xb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -161,12 +164,12 @@ details.xh ul{margin:6px 0;padding-left:20px}
   <div class="scroll" style="overflow-x:auto"><table id="xg"></table></div>
   <div class="xb"><button id="xAdd" data-en="+ calculation rows">+ Rechenzeile</button><button id="xDel" data-en="Remove calculation rows">Rechenzeilen entfernen</button><button id="xReset" data-en="Reset">Zurücksetzen</button><button id="xCsv" data-en="Copy values as CSV">Werte als CSV kopieren</button></div>
   <details class="xh"><summary data-en="Formulas and functions">Formeln und Funktionen</summary>
-    <ul data-en='<li><code>N2(output; prop1; value1; prop2; value2)</code> – nitrogen properties. Properties: <code>"T"</code> K, <code>"P"</code> bar, <code>"D"</code> kg/m³, <code>"H"</code> kJ/kg, <code>"S"</code> kJ/(kg K), <code>"Q"</code> vapor fraction 0–1. Extra outputs: <code>"U"</code>, <code>"CP"</code>, <code>"CV"</code>, <code>"W"</code>. Example: <code>=N2("S";"T";B1;"P";C1)</code></li><li><code>N2SAT(output; prop; value)</code> – saturation. Outputs: <code>"T"</code>, <code>"P"</code>, <code>"HL"</code>, <code>"HV"</code>, <code>"SL"</code>, <code>"SV"</code>, <code>"DL"</code>, <code>"DV"</code>. Example: <code>=N2SAT("T";"P";C4)</code></li><li>Arithmetic: <code>+ - * / ^</code>, parentheses, cell references like <code>E1</code>, ranges like <code>I1:I5</code>. Functions: <code>SUM</code>, <code>MIN</code>, <code>MAX</code>, <code>AVERAGE</code>, <code>ABS</code>, <code>SQRT</code>, <code>LN</code>, <code>LOG10</code>, <code>EXP</code>, <code>PI()</code>, <code>IF(condition; then; else)</code> with <code>&lt; &gt; &lt;= &gt;= = &lt;&gt;</code>. German names (SUMME, WENN …) work too.</li><li>Separate arguments with <code>;</code>. Decimals may use a comma or a point (<code>1,767</code> or <code>1.767</code>).</li><li>Calculation rows below the table (from row 9) are for side calculations, e.g. refrigeration capacity, mass flow and power. Column A holds a label there.</li>'>
+    <ul data-en='<li><code>N2(output; prop1; value1; prop2; value2)</code> – nitrogen properties. Properties: <code>"T"</code> K, <code>"P"</code> bar, <code>"D"</code> kg/m³, <code>"H"</code> kJ/kg, <code>"S"</code> kJ/(kg K), <code>"Q"</code> vapor fraction 0–1. Extra outputs: <code>"U"</code>, <code>"CP"</code>, <code>"CV"</code>, <code>"W"</code>. Example: <code>=N2("S";"T";B1;"P";C1)</code></li><li><code>N2SAT(output; prop; value)</code> – saturation. Outputs: <code>"T"</code>, <code>"P"</code>, <code>"HL"</code>, <code>"HV"</code>, <code>"SL"</code>, <code>"SV"</code>, <code>"DL"</code>, <code>"DV"</code>. Example: <code>=N2SAT("T";"P";C4)</code></li><li>Arithmetic: <code>+ - * / ^</code>, parentheses, cell references like <code>E1</code>, ranges like <code>I1:I5</code>. Functions: <code>SUM</code>, <code>MIN</code>, <code>MAX</code>, <code>AVERAGE</code>, <code>ABS</code>, <code>SQRT</code>, <code>LN</code>, <code>LOG10</code>, <code>EXP</code>, <code>PI()</code>, <code>IF(condition; then; else)</code> with <code>&lt; &gt; &lt;= &gt;= = &lt;&gt;</code>. German names (SUMME, WENN …) work too.</li><li>Separate arguments with <code>;</code>. Decimals may use a comma or a point (<code>1,767</code> or <code>1.767</code>).</li><li>Calculation rows below the table (from row 9) are for side calculations, e.g. refrigeration capacity, mass flow and power. Column A holds a label there; column J is for notes.</li>'>
       <li><code>N2(Ausgabe; Größe1; Wert1; Größe2; Wert2)</code> – Stoffdaten von Stickstoff. Größen: <code>"T"</code> K, <code>"P"</code> bar, <code>"D"</code> kg/m³, <code>"H"</code> kJ/kg, <code>"S"</code> kJ/(kg K), <code>"Q"</code> Dampfanteil 0–1. Zusätzliche Ausgaben: <code>"U"</code>, <code>"CP"</code>, <code>"CV"</code>, <code>"W"</code>. Beispiel: <code>=N2("S";"T";B1;"P";C1)</code></li>
       <li><code>N2SAT(Ausgabe; Größe; Wert)</code> – Sättigung. Ausgaben: <code>"T"</code>, <code>"P"</code>, <code>"HL"</code>, <code>"HV"</code>, <code>"SL"</code>, <code>"SV"</code>, <code>"DL"</code>, <code>"DV"</code>. Beispiel: <code>=N2SAT("T";"P";C4)</code></li>
       <li>Rechnen: <code>+ - * / ^</code>, Klammern, Zellbezüge wie <code>E1</code>, Bereiche wie <code>I1:I5</code>. Funktionen: <code>SUMME</code>/<code>SUM</code>, <code>MIN</code>, <code>MAX</code>, <code>MITTELWERT</code>, <code>ABS</code>, <code>WURZEL</code>/<code>SQRT</code>, <code>LN</code>, <code>LOG10</code>, <code>EXP</code>, <code>PI()</code>, <code>WENN(Bedingung; dann; sonst)</code> mit <code>&lt; &gt; &lt;= &gt;= = &lt;&gt;</code>.</li>
       <li>Argumente trennt man mit <code>;</code>, Dezimalzahlen dürfen Komma oder Punkt haben (<code>1,767</code> oder <code>1.767</code>).</li>
-      <li>Rechenzeilen unter der Tabelle (ab Zeile 9) sind für Nebenrechnungen da, z. B. Kälteleistung, Massenstrom und Leistung. In Spalte A kannst du dort eine Beschriftung eintragen.</li>
+      <li>Rechenzeilen unter der Tabelle (ab Zeile 9) sind für Nebenrechnungen da, z. B. Kälteleistung, Massenstrom und Leistung. In Spalte A kannst du dort eine Beschriftung eintragen, Spalte J ist für Notizen.</li>
     </ul>
   </details>
 </div>
@@ -667,11 +670,12 @@ function fmt(v) {
   else { const e = Math.floor(Math.log10(Math.abs(v))); s = (e >= -3 && e < digits + 2) ? v.toFixed(Math.max(0, digits - 1 - e)) : v.toExponential(digits - 1); }
   return dec === "," ? s.replace(".", ",") : s;
 }
+const csvq = v => /[;"\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
 const parse = t => { t = t.trim().replace(/\s/g, "").replace(",", "."); if (t === "") return null; const v = Number(t); if (!isFinite(v)) throw 0; return v; };
 
 // ---- Speicher ----
 const KEY = "n2miniprop.v2";
-function save() { try { localStorage.setItem(KEY, JSON.stringify({P: P.map(r => ({inp: r.inp, order: r.order})), S: S.map(r => ({inp: r.inp, order: r.order})), digits, dec, skin, opt})); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify({P: P.map(r => ({inp: r.inp, order: r.order, note: r.note || ""})), S: S.map(r => ({inp: r.inp, order: r.order})), digits, dec, skin, opt})); } catch (e) {} }
 function load() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
@@ -689,9 +693,11 @@ const T = {
 };
 function build(id) {
   const t = T[id], rows = t.rows();
-  t.el.innerHTML = `<thead><tr><th></th>${t.cols.map(([k, n, u]) => `<th>${n}<small>(${u})</small></th>`).join("")}</tr></thead><tbody>` +
-    rows.map((r, i) => `<tr><td class="n" id="n${id}${i}">${t.tag}${i + 1}</td>${t.cols.map(([k, n]) => `<td><input data-t="${id}" data-r="${i}" data-k="${k}" inputmode="decimal" aria-label="${n} ${L("Zeile", "row")} ${i + 1}"></td>`).join("")}</tr>`).join("") + "</tbody>";
+  const nt = id === "P", NL = L("Notizen", "Notes");
+  t.el.innerHTML = `<thead><tr><th></th>${t.cols.map(([k, n, u]) => `<th>${n}<small>(${u})</small></th>`).join("")}${nt ? `<th class="nt">${NL}</th>` : ""}</tr></thead><tbody>` +
+    rows.map((r, i) => `<tr><td class="n" id="n${id}${i}">${t.tag}${i + 1}</td>${t.cols.map(([k, n]) => `<td><input data-t="${id}" data-r="${i}" data-k="${k}" inputmode="decimal" aria-label="${n} ${L("Zeile", "row")} ${i + 1}"></td>`).join("")}${nt ? `<td class="nt"><input data-t="${id}" data-r="${i}" data-note="1" class="note" aria-label="${NL} ${L("Zeile", "row")} ${i + 1}" spellcheck="false"></td>` : ""}</tr>`).join("") + "</tbody>";
   rows.forEach((r, i) => paint(id, i));
+  if (nt) for (const el of t.el.querySelectorAll("input.note")) el.value = el.title = rows[+el.dataset.r].note || "";
 }
 function calc(id, i) {
   const r = T[id].rows()[i]; r.res = null; r.err = "";
@@ -736,19 +742,20 @@ function edit(el) {
 }
 for (const id of ["P", "S"]) {
   const el = T[id].el;
-  el.addEventListener("change", e => { if (e.target.dataset.k) edit(e.target); });
+  el.addEventListener("change", e => { if (e.target.dataset.k) edit(e.target); else if (e.target.dataset.note) { T[id].rows()[+e.target.dataset.r].note = e.target.title = e.target.value; save(); } });
   el.addEventListener("focusin", e => { if (e.target.dataset.k) { status(id, +e.target.dataset.r); e.target.select(); } });
   el.addEventListener("keydown", e => {
-    const x = e.target; if (!x.dataset.k) return;
+    const x = e.target; if (!x.dataset.k && !x.dataset.note) return;
     const d = e.key === "Enter" || e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0; if (!d) return;
     e.preventDefault(); if (e.key === "Enter") x.blur();
-    const nx = el.querySelector(`input[data-r="${+x.dataset.r + d}"][data-k="${x.dataset.k}"]`); if (nx) nx.focus();
+    const sel = x.dataset.note ? `input[data-r="${+x.dataset.r + d}"][data-note]` : `input[data-r="${+x.dataset.r + d}"][data-k="${x.dataset.k}"]`;
+    const nx = el.querySelector(sel); if (nx) nx.focus();
   });
   $("a" + id).onclick = () => { const rows = T[id].rows(); for (let k = 0; k < 5; k++) rows.push(blank()); build(id); save(); };
   $("c" + id).onclick = () => { const a = Array.from({length: 10}, blank); if (id === "P") P = a; else S = a; build(id); save(); draw(); };
   $("x" + id).onclick = async () => {
-    const t = T[id], Ls = [[L("Zeile", "Row"), ...t.cols.map(([k, n, u]) => `${n} [${u}]`)].join(";")];
-    t.rows().forEach((r, i) => { if (!r.res) return; Ls.push([t.tag + (i + 1), ...t.cols.map(([k]) => { const v = k in r.inp ? r.inp[k] : r.res[k]; return id === "P" && k === "Q" && v == null ? tr(PHASE[r.res.PHASE] || "") : v == null ? "" : fmt(v / F[k]); })].join(";")); });
+    const t = T[id], nt = id === "P", Ls = [[L("Zeile", "Row"), ...t.cols.map(([k, n, u]) => `${n} [${u}]`), ...(nt ? [L("Notizen", "Notes")] : [])].join(";")];
+    t.rows().forEach((r, i) => { if (!r.res && !(nt && r.note)) return; Ls.push([t.tag + (i + 1), ...t.cols.map(([k]) => { if (!r.res) return ""; const v = k in r.inp ? r.inp[k] : r.res[k]; return id === "P" && k === "Q" && v == null ? tr(PHASE[r.res.PHASE] || "") : v == null ? "" : fmt(v / F[k]); }), ...(nt ? [csvq(r.note || "")] : [])].join(";")); });
     try { await navigator.clipboard.writeText(Ls.join("\r\n")); $("status").className = ""; $("status").textContent = L("Tabelle als CSV kopiert – in Excel einfügen.", "Table copied as CSV – paste into Excel."); }
     catch (e) { $("status").className = "e"; $("status").textContent = L("Kopieren wurde vom Browser blockiert.", "Copying was blocked by the browser."); }
   };
@@ -890,9 +897,9 @@ const ro = new ResizeObserver(() => draw()); ro.observe(svg);
 
 
 // ================= Tabellenkalkulation (Tabelle 2) =================
-const XC = ["A", "B", "C", "D", "E", "F", "G", "H", "I"];
-const XH = () => lang === "en" ? ["Point", "Temperature<br>in K", "Pressure<br>in bar", "Vapor fraction<br>in wt.-%", "Spec. enthalpy<br>in kJ/kg", "Spec. entropy<br>in kJ/(kg K)", "Mass flow<br>in kg/s", "Spec. exergy<br>in J/g", "Exergy<br>in kW"]
-  : ["Punkt", "Temperatur<br>in K", "Druck<br>in bar", "Dampfanteil<br>in wt.-%", "Spez. Enthalpie<br>in kJ/kg", "Spez. Entropie<br>in kJ/(kg K)", "Durchfluss<br>in kg/s", "Spez. Exergie<br>in J/g", "Exergie<br>in kW"];
+const XC = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
+const XH = () => lang === "en" ? ["Point", "Temperature<br>in K", "Pressure<br>in bar", "Vapor fraction<br>in wt.-%", "Spec. enthalpy<br>in kJ/kg", "Spec. entropy<br>in kJ/(kg K)", "Mass flow<br>in kg/s", "Spec. exergy<br>in J/g", "Exergy<br>in kW", "Notes"]
+  : ["Punkt", "Temperatur<br>in K", "Druck<br>in bar", "Dampfanteil<br>in wt.-%", "Spez. Enthalpie<br>in kJ/kg", "Spez. Entropie<br>in kJ/(kg K)", "Durchfluss<br>in kg/s", "Spez. Exergie<br>in J/g", "Exergie<br>in kW", "Notizen"];
 const XL = () => ["1", "2", "3", "4", "5", L("Siedepunkt", "Bubble point"), L("Taupunkt", "Dew point"), L("Referenzzustand", "Reference state")];
 const XPRE = {B1: "300", B8: "300", C8: "1"};
 const XKEY = "n2miniprop.xl.v1";
@@ -1027,7 +1034,7 @@ function xbuild() {
     for (const c of XC) {
       const id = c + r;
       if (c === "A" && r <= 8) h += `<td class="lb">${XL()[r - 1]}</td>`;
-      else h += `<td data-id="${id}"><input data-x="${id}" aria-label="${L("Zelle", "Cell")} ${id}" spellcheck="false"${c === "A" ? ` class="tx" placeholder="${L("Beschriftung", "Label")}"` : ""}></td>`;
+      else h += `<td data-id="${id}"><input data-x="${id}" aria-label="${L("Zelle", "Cell")} ${id}" spellcheck="false"${c === "A" ? ` class="tx" placeholder="${L("Beschriftung", "Label")}"` : c === "J" ? ' class="tx nt"' : ""}></td>`;
     }
     h += "</tr>";
   }
@@ -1093,7 +1100,7 @@ $("xReset").onclick = () => {
 $("xCsv").onclick = async () => {
   xval = {};
   const Ls = [XH().map(h => h.replace("<br>", " ")).join(";")];
-  for (let r = 1; r <= xrows(); r++) Ls.push([r <= 8 ? XL()[r - 1] : cellRaw("A" + r), ...XC.slice(1).map(c => xfmt(evalCell(c + r)))].join(";"));
+  for (let r = 1; r <= xrows(); r++) Ls.push([r <= 8 ? XL()[r - 1] : csvq(cellRaw("A" + r)), ...XC.slice(1).map(c => c === "J" ? csvq(xfmt(evalCell(c + r)) || "") : xfmt(evalCell(c + r)))].join(";"));
   try { await navigator.clipboard.writeText(Ls.join("\r\n")); $("status").className = ""; $("status").textContent = L("Betriebsbedingungen als CSV kopiert – in Excel einfügen.", "Operating conditions copied as CSV – paste into Excel."); }
   catch (e) { $("status").className = "e"; $("status").textContent = L("Kopieren wurde vom Browser blockiert.", "Copying was blocked by the browser."); }
 };
