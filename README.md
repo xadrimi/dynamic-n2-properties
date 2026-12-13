@@ -3,7 +3,7 @@
 Stoffdaten-Rechner für **Stickstoff** im Browser, ohne Installation und ohne Server.
 *Nitrogen property calculator that runs entirely in the browser (German/English UI).*
 
-**➜ Live:** `[https://xadrimi.github.io/dynamic-n2-properties/](https://xadrimi.github.io/dynamic-n2-properties/)`
+**➜ Live:** [xadrimi.github.io/dynamic-n2-properties](https://xadrimi.github.io/dynamic-n2-properties/)
 
 ## Funktionen
 
